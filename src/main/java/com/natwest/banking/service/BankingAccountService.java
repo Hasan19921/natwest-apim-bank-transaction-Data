@@ -49,13 +49,19 @@ public final class BankingAccountService implements AccountService {
         if (fromId == null || toId == null || fromId.equals(toId)) throw new InvalidTransferException("Transfer requires two different accounts");
         Account from = accounts.findById(fromId).orElseThrow(() -> new AccountNotFoundException(fromId));
         Account to = accounts.findById(toId).orElseThrow(() -> new AccountNotFoundException(toId));
-        if (from.balance().compareTo(amount) < 0) throw new InsufficientFundsException(fromId);
-        from.debit(amount);
-        to.credit(amount);
-        String transactionId = UUID.randomUUID().toString();
-        Instant timestamp = Instant.now(clock);
-        transactions.save(new Transaction(transactionId, fromId, TransactionType.TRANSFER_OUT, amount, toId, timestamp));
-        transactions.save(new Transaction(transactionId, toId, TransactionType.TRANSFER_IN, amount, fromId, timestamp));
+        Account first = from.id().compareTo(to.id()) < 0 ? from : to;
+        Account second = first == from ? to : from;
+        synchronized (first) {
+            synchronized (second) {
+                if (from.balance().compareTo(amount) < 0) throw new InsufficientFundsException(fromId);
+                from.debit(amount);
+                to.credit(amount);
+                String transactionId = UUID.randomUUID().toString();
+                Instant timestamp = Instant.now(clock);
+                transactions.save(new Transaction(transactionId, fromId, TransactionType.TRANSFER_OUT, amount, toId, timestamp));
+                transactions.save(new Transaction(transactionId, toId, TransactionType.TRANSFER_IN, amount, fromId, timestamp));
+            }
+        }
     }
 
     @Override
