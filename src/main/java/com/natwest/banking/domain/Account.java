@@ -14,6 +14,6 @@ public final class Account {
 
     public String id() { return id; }
     public BigDecimal balance() { return balance; }
-    public void credit(BigDecimal amount) { balance = balance.add(amount); }
-    public void debit(BigDecimal amount) { balance = balance.subtract(amount); }
+    public synchronized void credit(BigDecimal amount) { balance = balance.add(amount); }
+    public synchronized void debit(BigDecimal amount) { balance = balance.subtract(amount); }
 }
