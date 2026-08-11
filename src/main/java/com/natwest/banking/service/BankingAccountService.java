@@ -81,7 +81,8 @@ public final class BankingAccountService implements AccountService {
     @Override
     public AccountSnapshot createAccount(String id, BigDecimal openingBalance) {
         if (id == null || id.isBlank()) throw new IllegalArgumentException("Account id is required");
-        if (openingBalance == null || openingBalance.signum() < 0) throw new InvalidAmountException();
+        if (openingBalance == null) throw new InvalidAmountException();
+        if (openingBalance.signum() < 0) throw new InvalidAmountException();
         if (accounts.existsById(id)) throw new AccountAlreadyExistsException(id);
         return AccountSnapshot.from(accounts.save(new Account(id, openingBalance)));
     }
