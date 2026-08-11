@@ -5,4 +5,5 @@ import java.math.BigDecimal;
 
 public interface AccountService {
     AccountSnapshot createAccount(String id, BigDecimal openingBalance);
+    AccountSnapshot getBalance(String id);
 }
