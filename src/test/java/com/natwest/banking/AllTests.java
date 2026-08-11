@@ -10,6 +10,6 @@ public final class AllTests {
                 TransactionHistoryTest.class, TimestampTest.class, ValidationTest.class,
                 ConcurrencyTest.class, TransferConcurrencyTest.class, TransferTimestampTest.class, RepositoryTest.class,
                 AccountApiTest.class, TransactionApiTest.class, TransferApiTest.class,
-                ErrorHandlingApiTest.class, HttpContractTest.class, InvalidAmountApiTest.class));
+                ErrorHandlingApiTest.class, HttpContractTest.class, InvalidAmountApiTest.class, HistoryNotFoundApiTest.class));
     }
 }
