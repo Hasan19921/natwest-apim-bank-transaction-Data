@@ -3,6 +3,7 @@ package com.natwest.banking.api;
 import com.natwest.banking.domain.AccountSnapshot;
 import com.natwest.banking.domain.Transaction;
 import com.natwest.banking.service.AccountNotFoundException;
+import com.natwest.banking.service.AccountAlreadyExistsException;
 import com.natwest.banking.service.InsufficientFundsException;
 import com.natwest.banking.service.AccountService;
 import com.sun.net.httpserver.HttpExchange;
@@ -28,7 +29,7 @@ final class BankingRequestHandler implements HttpHandler {
             send(exchange, 404, "{\"error\":\"Not found\"}");
         } catch (AccountNotFoundException error) {
             send(exchange, 404, errorJson(error.getMessage()));
-        } catch (InsufficientFundsException error) {
+        } catch (InsufficientFundsException | AccountAlreadyExistsException error) {
             send(exchange, 409, errorJson(error.getMessage()));
         } catch (RuntimeException error) {
             send(exchange, 400, errorJson(error.getMessage()));
