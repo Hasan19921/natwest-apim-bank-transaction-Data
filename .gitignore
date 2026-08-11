@@ -1,6 +1,28 @@
+# Maven
 target/
-.idea/
-*.iml
+*.class
+
+# Eclipse / Spring Tools
+.metadata/
+.settings/
 .classpath
 .project
-.settings/
+bin/
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+.env.*
