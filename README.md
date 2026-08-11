@@ -28,3 +28,31 @@ The script compiles the application and test sources with the installed JDK and 
 ## Trade-offs
 
 The kata uses in-memory storage and a lightweight JDK HTTP server to keep the implementation small and dependency-free. A production system would normally use a transactional database, stronger concurrency controls, authentication, structured observability, and a mature JSON/HTTP framework.
+
+## Example requests
+
+Create an account:
+
+```text
+POST /accounts
+{"id":"A-100","openingBalance":"100.00"}
+```
+
+Deposit and withdraw:
+
+```text
+POST /accounts/A-100/deposit
+{"amount":"25.00"}
+
+POST /accounts/A-100/withdraw
+{"amount":"10.00"}
+```
+
+Transfer:
+
+```text
+POST /transfers
+{"fromId":"A-100","toId":"A-200","amount":"20.00"}
+```
+
+The transaction history response contains transaction id, type, amount, related account and UTC timestamp.
