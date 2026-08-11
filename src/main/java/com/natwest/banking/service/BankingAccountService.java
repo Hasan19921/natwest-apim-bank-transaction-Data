@@ -43,6 +43,16 @@ public final class BankingAccountService implements AccountService {
     }
 
     @Override
+    public AccountSnapshot withdraw(String id, BigDecimal amount) {
+        validatePositive(amount);
+        Account account = accounts.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
+        if (account.balance().compareTo(amount) < 0) throw new InsufficientFundsException(id);
+        account.debit(amount);
+        transactions.save(new Transaction(UUID.randomUUID().toString(), id, TransactionType.WITHDRAWAL, amount, null, Instant.now(clock)));
+        return AccountSnapshot.from(account);
+    }
+
+    @Override
     public List<Transaction> getTransactions(String id) {
         accounts.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
         return transactions.findByAccountId(id);
