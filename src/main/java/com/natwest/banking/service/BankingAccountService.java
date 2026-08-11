@@ -22,6 +22,7 @@ public final class BankingAccountService implements AccountService {
         this(accounts, transactions, Clock.systemUTC());
     }
 
+    /** Clock is injected so transaction timestamps are deterministic in tests. */
     public BankingAccountService(AccountRepository accounts, TransactionRepository transactions, Clock clock) {
         this.accounts = accounts;
         this.transactions = transactions;
